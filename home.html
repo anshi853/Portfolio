@@ -1,0 +1,220 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anshi Shukla — Interactive Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --glass:rgba(255,255,255,0.05);
+      --muted:rgba(255,255,255,0.65);
+      color-scheme: dark;
+    }
+    * { box-sizing:border-box }
+    html,body {
+      height:100%; margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#071027 0%, #071a2a 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased
+    }
+    a { color:inherit; text-decoration:none }
+    header {position:fixed;left:0;right:0;top:18px;z-index:60;display:flex;justify-content:center}
+    .nav {
+      width:96%;max-width:1100px;display:flex;align-items:center;justify-content:space-between;
+      padding:10px 18px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);
+      border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(2,6,23,0.6)
+    }
+    .brand {display:flex;gap:12px;align-items:center}
+    .logo {
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffd166);
+      display:grid;place-items:center;color:#071127;font-weight:800;font-family:Playfair Display
+    }
+    nav ul {display:flex;gap:18px;list-style:none;margin:0;padding:0;font-weight:600}
+    nav li {padding:6px 10px;border-radius:8px}
+    nav li:hover {background:var(--glass)}
+    main {padding-top:120px;max-width:1100px;margin:0 auto}
+    .hero {display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:48px 18px}
+    .intro h1 {font-size:46px;margin:0 0 12px;line-height:1.02;font-family:Playfair Display}
+    .intro p {color:var(--muted);margin:0 0 22px}
+    .cta {display:flex;gap:12px}
+    .btn {padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary {background:linear-gradient(90deg,var(--accent),#ff8fab);color:#071127}
+    .btn-ghost {background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .card {background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .profile {display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;padding:28px}
+    .avatar {
+      width:220px;height:220px;border-radius:18px;
+      background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7f4d7a7a5b4b9d0f0d7ef2a3b9c0e0a1');
+      background-size:cover;border:6px solid rgba(255,255,255,0.04)
+    }
+    section {margin:28px 0}
+    h2.section-title {display:flex;align-items:center;gap:12px;font-size:20px;margin:0 0 16px}
+    .skills {display:flex;gap:18px;flex-wrap:wrap}
+    .skill {flex:1 1 220px}
+    .skill .bar {height:12px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden}
+    .skill .fill {height:100%;width:0;border-radius:8px}
+    .projects-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project {padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+    .project img {width:100%;height:130px;object-fit:cover;border-radius:8px}
+    .tags {display:flex;gap:8px;flex-wrap:wrap}
+    .tag {padding:6px 8px;border-radius:8px;font-size:12px;background:rgba(255,255,255,0.03)}
+    footer {padding:36px 18px;text-align:center;color:var(--muted)}
+    /* responsive */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr}.projects-grid{grid-template-columns:repeat(2,1fr)}.avatar{width:180px;height:180px}}
+    @media (max-width:640px){nav ul{display:none}.nav{padding:10px}.projects-grid{grid-template-columns:1fr}.hero{padding:20px}}
+    /* modal */
+    .modal {position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80}
+    .modal .inner {width:90%;max-width:880px;background:linear-gradient(180deg,#071226,#06121c);padding:22px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">AV</div>
+        <div style="line-height:1">
+          <div style="font-weight:800">Anshi Shukla</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend • Java • Flutter • Javascript</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro card">
+        <h1>Hi — I'm <span id="name">Anshi</span>.<br><span style="color:var(--accent)">I build beautiful, usable interfaces.</span></h1>
+        <p>I make modern web apps with a focus on clean UI, performance, and great UX. Currently building projects with Flutter, and Javascript.</p>
+        <div class="cta">
+          <button class="btn btn-primary" id="viewProjects">View Projects</button>
+          <a class="btn btn-ghost" href="mailto:anshi739095@gmail.com">Contact Me</a>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">Tip: press <kbd style="padding:6px;border-radius:6px;background:rgba(255,255,255,0.02)">P</kbd> to open projects.</div>
+      </div>
+      <aside class="card profile">
+        <div class="avatar" id="avatar"></div>
+        <div style="font-weight:700">Anshi Shukla</div>
+        <div style="color:var(--muted);font-size:14px">4th year • Frontend & Fullstack developer • KIET</div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <a href="#projects" class="btn btn-ghost">See Work</a>
+          <a href="#contact" class="btn btn-ghost">Hire Me</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="card">
+      <h2 class="section-title"><i class="fa-solid fa-user"></i> About Me</h2>
+      <p style="color:var(--muted);margin:0 0 6px">I'm a developer who loves turning ideas into delightful products. I enjoy building responsive UI, writing clean code, and learning new tools.</p>
+      <div style="display:flex;gap:18px;margin-top:12px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:240px">
+          <h3 style="margin:0 0 8px">Experience</h3>
+          <p style="color:var(--muted);margin:0">Projects in Flutter, Javascript. Internship-style tasks and campus projects including Hotel Management System and chat Application.</p>
+        </div>
+        <div class="card" style="flex:1;min-width:240px">
+          <h3 style="margin:0 0 8px">Education</h3>
+          <p style="color:var(--muted);margin:0">BTech — KIET Group of Institutions, Ghaziabad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title"><i class="fa-solid fa-code"></i> Skills</h2>
+      <div class="skills">
+        <div class="skill card" data-skill="HTML">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>HTML & CSS</strong><span style="color:var(--muted)">95%</span></div>
+          <div class="bar"><div class="fill" style="background:linear-gradient(90deg,var(--accent),#ffd166)" data-fill="95%"></div></div>
+        </div>
+        <div class="skill card" data-skill="JS">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>JavaScript</strong><span style="color:var(--muted)">90%</span></div>
+          <div class="bar"><div class="fill" style="background:linear-gradient(90deg,#6be7ff,#6b6bff)" data-fill="90%"></div></div>
+        </div>
+        <div class="skill card" data-skill="React">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>Flutter</strong><span style="color:var(--muted)">85%</span></div>
+          <div class="bar"><div class="fill" style="background:linear-gradient(90deg,#9b6bff,#ff6bb5)" data-fill="85%"></div></div>
+        </div>
+        <div class="skill card" data-skill="Spring">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>React</strong><span style="color:var(--muted)">80%</span></div>
+          <div class="bar"><div class="fill" style="background:linear-gradient(90deg,#6bffb0,#6bffd0)" data-fill="80%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Projects</h2>
+      <div class="projects-grid">
+        <div class="project card" data-title="FlavorFusion" data-desc="A recipe website with full CRUD and authentication built with Django." data-img="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop">
+          <div>
+            <img src="Screenshot 2025-10-03 122107.png" alt="FlavorFusion">
+            <h3 style="margin:8px 0 6px">Chat Application</h3>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 8px">Flutter, Firebase auth, responsive UI and real time chats.</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="tags"><span class="tag">FLutter</span><span class="tag">Firebase</span></div>
+            <button class="btn btn-ghost openProject">Open</button>
+          </div>
+        </div>
+        <div class="project card" data-title="Student Portal" data-desc="Spring Boot + React student registration portal with PostgreSQL." data-img="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1200&auto=format&fit=crop">
+          <div>
+            <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1200&auto=format&fit=crop" alt="Student Portal">
+            <h3 style="margin:8px 0 6px">Splitwise App</h3>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 8px">HTML + CSS + JavaScript.</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="tags"><span class="tag">HTML,CSS</span><span class="tag">JavaScript</span></div>
+            <button class="btn btn-ghost openProject">Open</button>
+          </div>
+        </div>
+        <div class="project card" data-title="Hotel Management System" data-desc="A full-stack hotel management system with inventory and bookings." data-img="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?q=80&w=1200&auto=format&fit=crop">
+          <div>
+            <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?q=80&w=1200&auto=format&fit=crop" alt="Hotel System">
+            <h3 style="margin:8px 0 6px">Hotel Management</h3>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 8px">Inventory, bookings and admin panel. Built with Java and Spring Boot.</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="tags"><span class="tag">HTML</span><span class="tag">Postgres</span></div>
+            <button class="btn btn-ghost openProject">Open</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2 class="section-title"><i class="fa-solid fa-envelope"></i> Contact</h2>
+      <p style="color:var(--muted)">Want to collaborate or hire me? Send an email or use the form below.</p>
+      <form id="contactForm" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <input name="name" placeholder="Your name" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+        <input name="email" type="email" placeholder="Your email" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+        <textarea name="message" placeholder="Message" required style="grid-column:1 / -1;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" rows="5"></textarea>
+        <button type="submit" class="btn btn-primary" style="grid-column:1 / -1">Send message</button>
+      </form>
+    </section>
+
+    <footer>
+      © Anshi Shukla • Built with ❤ • <a href="#projects">See projects</a>
+    </footer>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="inner card">
+      <button id="closeModal" class="btn btn-ghost" style="float:right">Close</button>
+      <div id="modalContent"></div>
+    </div>
